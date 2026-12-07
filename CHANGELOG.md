@@ -7,6 +7,32 @@ versioning: [SemVer](https://semver.org) on the plugin manifest
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-07
+
+### Changed
+- `readme-author` builds the top whole before parts: one line, then the big
+  picture (an overview block and the pitch), then a `What you get` list of
+  emoji-led benefits (a list, never a table), then the first command. A
+  terminal demo is proof for the quick start and no longer opens the page;
+  the linter warns when a clip comes before an overview image.
+- `readme-author` is visual in README style, text first. The big picture is
+  a one-line flow or a parts table, a small Mermaid diagram when the flow
+  branches, an app's best screen — not a generated image. Numbers go in a
+  results table or a stat strip with their source, not a chart image. A
+  compiled illustration (`illustration-draw`) is the last resort: only when
+  the user asks for one or the structure fits neither a table nor a 12-node
+  Mermaid diagram, justified in the summary, never from a sample spec. New
+  template blocks: flow line, parts table, results table, stat strip, and a
+  Mermaid pattern with one highlighted node that follows GitHub's light or
+  dark theme. The linter counts a table or a flow line as the visual.
+- `readme-author` compacts a rewrite by rewriting it: every old section keeps
+  a place in its densest form, depth `docs/` already holds is linked instead
+  of repeated, README-only detail is condensed into a few `<details>` folds,
+  and the file lands at about 250–400 lines. No new `docs/` file to park old
+  text, no old text folded away unchanged. `readme_lint.py README.md --before
+  OLD_README.md` lists old sections with no counterpart and warns when under
+  a third of the old words remain.
+
 ## [0.6.0] - 2026-12-07
 
 ### Changed

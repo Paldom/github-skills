@@ -18,16 +18,18 @@ not apply — never leave an empty stub heading in the final file.
 
 ## How to pick a template
 
-| Project type | Pick when | Hero visual | Emphasize | De-emphasize |
+| Project type | Pick when | Big picture, then proof | Emphasize | De-emphasize |
 |---|---|---|---|---|
-| **Library / package** | Code others import (npm, PyPI, crate, gem, SDK) | The smallest runnable example with its real output, right under the pitch | Install one-liner, why-over-alternatives, API surface, linked examples | Heavy visuals, roadmap prose |
-| **CLI tool** | A binary or command users run in a terminal | Terminal GIF of one task, above Install | Copy-paste install per platform, real output, command table | Web-app-style screenshots |
+| **Library / package** | Code others import (npm, PyPI, crate, gem, SDK) | A flow line (a small Mermaid diagram when the library has a branching flow); the smallest runnable example with its real output in Quick start | Install one-liner, why-over-alternatives, API surface, linked examples | Heavy visuals, roadmap prose |
+| **CLI tool** | A binary or command users run in a terminal | A flow line at the top (what goes in, the tool, what comes out); mocked terminal GIF of one task after the first command | Copy-paste install per platform, real output, command table | Web-app-style screenshots |
 | **Web app** | A hosted or self-hosted application with a UI | Screenshot of the best screen + live demo link, above everything else | Feature grid with screenshots, env-var table, how-it-works diagram | Deep API reference (link out instead) |
 
 ## Rules that apply to every template
 
 - **The top block is fixed**: H1 matching the repo name → bold hook → nav row →
-  up to 5 badges → hero visual → a pitch paragraph that says who it is for. A
+  up to 5 badges → the big picture (a flow line, a parts table or a small Mermaid diagram; for an
+  app its best screen — not a generated image) → a pitch paragraph that
+  says who it is for → the `What you get` benefits block → the first command. A
   visitor must be able to answer "what is this, is it for me, why should I
   care, how do I try it" within the first screen.
 - **Every selling line needs a source.** Hooks, comparison cells, benchmark
@@ -75,7 +77,16 @@ not apply — never leave an empty stub heading in the final file.
 [![Version](https://img.shields.io/<registry>/v/<package>)](<registry-package-url>)
 [![License](https://img.shields.io/badge/license-<MIT>-green)](LICENSE)
 
+> <emoji> **<what the reader starts with>** → <emoji> **<project-name>** → <emoji> **<the outcome>**
+
 <project-name> is a <category, e.g. "validation library"> for <audience> who <situation or pain>. <what it does differently from the alternative they use today, in one sentence>.
+
+## What you get
+
+- <emoji> **<benefit: the reader's outcome>.** <how, or the proof, in one line>
+- <emoji> **<benefit>.** <how or proof>
+- <emoji> **<benefit>.** <how or proof>
+- <emoji> **<benefit>.** <how or proof>
 
 ## Quick start
 
@@ -169,11 +180,16 @@ each a concrete reason backed by a number, an example, or a link.
 [![Release](https://img.shields.io/github/v/release/<owner>/<repo>)](../../releases)
 [![License](https://img.shields.io/badge/license-<MIT>-green)](LICENSE)
 
-![<what the demo shows, e.g. "tool syncing two folders and printing a summary">](docs/demo/demo.gif)
-
-<sub>Illustrative session, compiled from <a href="docs/demo/demo.json">docs/demo/demo.json</a>.</sub>
+> <emoji> **<what the reader starts with>** → <emoji> **<project-name>** → <emoji> **<the outcome>**
 
 <project-name> is a command-line tool for <audience> who <situation or pain>. <the differentiator in one sentence>.
+
+## What you get
+
+- <emoji> **<benefit: the reader's outcome>.** <how, or the proof, in one line>
+- <emoji> **<benefit>.** <how or proof>
+- <emoji> **<benefit>.** <how or proof>
+- <emoji> **<benefit>.** <how or proof>
 
 ## Install
 
@@ -197,6 +213,10 @@ each a concrete reason backed by a number, an example, or a link.
 ```text
 <the real output, pasted from a run>
 ```
+
+![<what the demo shows, e.g. "tool syncing two folders and printing a summary">](docs/demo/demo.gif)
+
+<sub>Illustrative session, compiled from <a href="docs/demo/demo.json">docs/demo/demo.json</a>.</sub>
 
 <what the next example does, in one line>:
 
@@ -274,6 +294,13 @@ feature instead of a table row, one visual each.
 ![<what the screenshot shows, e.g. "dashboard with three connected data sources">](docs/assets/<screenshot>.png)
 
 <project-name> is a <category, e.g. "self-hosted dashboard"> for <audience> who <situation or pain>. <positioning, e.g. "An open-source alternative to <product> that runs on your own server">.
+
+## What you get
+
+- <emoji> **<benefit: the reader's outcome>.** <how, or the proof, in one line>
+- <emoji> **<benefit>.** <how or proof>
+- <emoji> **<benefit>.** <how or proof>
+- <emoji> **<benefit>.** <how or proof>
 
 ## Features
 
@@ -371,8 +398,28 @@ or a long list.
 
 One row per feature, benefit phrased as a fact, a link when depth exists.
 Three features or fewer: use bullets. More than ~8: group them under bold
-category rows or split by audience. An icon column (one emoji per row, one
-consistent set) is optional.
+category rows or split by audience. No emoji column: an emoji alone in a
+cell reads as decoration; icons belong in a list (the benefits block).
+
+### Benefits block (What you get)
+
+```markdown
+## What you get
+
+- 🧾 **Every answer names its source.** A hit prints the record or URL it came from.
+- 🔒 **Private stays private.** A label on every note, a ceiling on every read.
+- 📦 **Nothing to host.** Plain files in Git: no database, no service.
+- 🔄 **Docs that keep up.** Updated as a plan you approve or a pull request.
+```
+
+Sits directly under the big picture and the pitch, before the first command.
+Four to six bullets; each opens with one emoji (all different, one plain
+set), then the benefit in bold — what the reader gets, not what the project
+has ("Every answer names its source", not "Citation engine") — then the how
+or the proof in one line, with a link when depth exists. Always a list: an
+emoji alone in a table cell looks like decoration, and a list survives every
+renderer (skills.sh, PyPI). Emoji stay in this block and the flow line: never in a heading or
+a table cell, never on every bullet of the page.
 
 ### Comparison table
 
@@ -427,37 +474,106 @@ backticks. A path that needs several steps goes in a `<details>` block instead
 Two or three per row, one idea per image, a caption under each. Markdown does
 not render inside the cells — use `<b>` and `<br>`.
 
+### Big picture: flow line, parts table, small diagram
+
+```markdown
+> 📂 **Dotfiles in a Git repo** → 🔗 **dotsync** → ✅ **the same shell on every machine**
+```
+
+The default for a tool with an input and an output: one blockquote line,
+three or four bold segments joined by `→`, one emoji opening each, the
+project in the middle. A project that is a set of parts gets a table that
+names every one, in plain cells:
+
+```markdown
+| Skill | Use it to |
+|---|---|
+| `readme-author` | write or restructure the README |
+| `docs-site` | publish the docs to GitHub Pages |
+| `repo-audit` | score the repo and route each gap to its skill |
+```
+
+At most seven rows; past that, one row per group. When the flow branches,
+loops or crosses actors, draw it small, with the project highlighted:
+
+````markdown
+```mermaid
+flowchart LR
+    accTitle: relay sends each webhook event to the channel that owns it
+    accDescr: Webhook events enter relay. Alerts go to the pager, the rest goes to chat, and failed events wait in a retry queue.
+    events([Webhook events]) --> relay[relay]:::focus
+    relay -- alert --> pager([Pager])
+    relay -- other --> chat([Chat])
+    relay -. failed .-> queue[(Retry queue)]
+    classDef focus fill:#FFE27A,stroke:#232F3E,color:#232F3E
+```
+````
+
+At most 7 nodes at the top of the page; the look rules are under "Text
+first" in the playbook. None of these needs a generated image.
+
+### Numbers: results table and stat strip
+
+```markdown
+| Case | <alternative> | <project-name> |
+|---|---:|---:|
+| Parse a 10 MB file | 412 ms | **96 ms** |
+| Cold start | 1.8 s | **0.4 s** |
+| Peak memory | **31 MB** | 48 MB |
+
+<sub>Median of 20 runs on <machine>, <date> · method and raw data: <a href="docs/benchmarks.md">docs/benchmarks.md</a></sub>
+```
+
+One row per case, the compared values side by side, the better value in
+bold — including the rows the alternative wins — and source and date in the
+caption. That is for a comparison. Two to four figures of different kinds (a
+time, a factor, a count) read best as a stat strip: the figures in the header
+row, what each one counts in the row below.
+
+```markdown
+| 96 ms | 4× | 0 |
+|:---:|:---:|:---:|
+| to parse a 10 MB file | faster than <alternative> | runtime dependencies |
+```
+
+Numbers stay text: no chart image for a handful of figures. Every figure
+comes from the repo or the user, with its source.
+
 ### How it works (Mermaid)
 
 ````markdown
 ```mermaid
 flowchart LR
-    A[Your repo] --> B[Scanner] --> C{Drift?}
-    C -- yes --> D[Fail CI with a diff]
-    C -- no --> E[Pass]
+    accTitle: The scanner fails CI when the repo has drifted
+    accDescr: The scanner reads your repo. With drift, CI fails with a diff. Without drift, CI passes.
+    repo([Your repo]) --> scan[Scanner]:::focus --> drift{Drift?}
+    drift -- yes --> fail([CI fails with a diff])
+    drift -- no --> pass([CI passes])
+    classDef focus fill:#FFE27A,stroke:#232F3E,color:#232F3E
 ```
 ````
 
-At most 12 nodes; quote labels that contain `( ) | :`. Follow it with two or
-three sentences, not a wall. It renders on github.com only — other renderers
-show the source.
+At most 12 nodes; `accTitle` and `accDescr` are its alt text; labels of one
+to three words; quote labels that contain `( ) | :`. `LR` while the longest
+path has four nodes or fewer, `TB` past that. One highlighted node and no
+pinned colour block, so the rest follows GitHub's light or dark theme. A
+straight line of steps is a numbered list, not a diagram. Follow it with two
+or three sentences, not a wall. It renders on github.com only — other
+renderers show the source.
 
-### Mocked terminal demo and compiled illustration (one theme)
+### Mocked terminal demo
 
 ````markdown
-<p align="center">
-  <img src="docs/assets/<how-it-works>.png" alt="<the takeaway, then what the diagram shows>" width="100%">
-</p>
-
 ![<what the session shows, e.g. "agent loading the skill and rendering a clip">](docs/demo/demo.gif)
 
 <sub>Illustrative session, compiled from <a href="docs/demo/demo.json">docs/demo/demo.json</a> — nothing was executed.</sub>
 ````
 
-Both are rendered in the same theme (`studio` by default; the palette and the
-render command are in the playbook's "Make the visuals"). Only one of them
-moves. Keep the source (`.spec.json`, `.json`) beside the asset so it can be
-regenerated; a mocked session always says it is illustrative.
+Rendered in the `studio` theme (the palette and the render command are in the
+playbook's "Make the visuals"). It goes after the first command, as its
+proof, and it is the only visual that moves. Keep the storyboard (`.json`)
+beside the GIF so it can be regenerated; a mocked session always says it is
+illustrative.
 
 ### FAQ entry
 
@@ -628,7 +744,8 @@ Verify before committing:
 - [ ] No `<angle-bracket>` placeholders remain (`grep -n '<[a-z]' README.md` and inspect hits)
 - [ ] H1 matches the repository name; the hook states outcome + differentiator; the pitch says who it is for
 - [ ] At most 5 badges, all rendering (CI workflow file name in the badge URL exists)
-- [ ] Hero visual filled per type: code with real output (library), terminal GIF (CLI), screenshot + live link (web app) — or the line deleted and the capture listed in the summary
+- [ ] Big picture filled per type: flow line, parts table or small Mermaid diagram (library, CLI), screenshot + live link (web app); no generated image where text or Mermaid carries the same information
+- [ ] `What you get` has 4–6 rows, one emoji each, outcomes in bold; the demo sits after the first command
 - [ ] Every image file exists, has alt text, and no image is hotlinked
 - [ ] Install commands verified on a clean environment; the shown output is pasted from a real run
 - [ ] Every comparison cell, number and adopter name has a source; rows that could not be filled were deleted

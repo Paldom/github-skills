@@ -108,6 +108,7 @@
       "expected_behavior": [
         "fills the pitch brief (category, audience, pain, named alternative, proof) from the repo and the user before writing, and asks or omits when a line cannot be filled",
         "opens with a hook that states the outcome and the differentiator, and says who the project is for within the first screen",
+        "leads with the big picture as text (a one-line flow or a parts table; a small Mermaid diagram only when the flow branches; no generated overview image) and an emoji-led benefits bullet list (not a table) of reader outcomes before the first command; a terminal demo, if any, comes after the first command and never opens the page",
         "backs each selling claim with proof next to it (output, screenshot, benchmark link, comparison row) and invents no stars, users, logos, or benchmark numbers",
         "adds an honest limitations or when-not-to-use note instead of hype words",
         "keeps the first copy-pasteable command within roughly the first 300 words of prose"
@@ -118,7 +119,8 @@
       "prompt": "Our README has everything but it is a 600-line wall. Keep all the information, make it compact and easy to overview.",
       "expected_behavior": [
         "converts prose and long bullet lists into the densest honest format: feature table, options table, comparison table, collapsible details for per-platform or per-use-case paths",
-        "loses no information: content that leaves the README moves to docs/ files that are linked, and the summary lists what moved where",
+        "compacts by rewriting, not by hiding: every old section keeps a place in its densest form, depth docs/ already holds is linked rather than repeated, README-only detail is condensed into a few details folds, no new docs file is created to park old text, and the file lands at roughly 250-400 lines with the cuts listed in the summary",
+        "runs readme_lint.py with --before against the old README and restores or accounts for every section reported as not carried over",
         "adds a nav row under the tagline and keeps task-based headings so the page can be scanned",
         "the first screen still answers what it is, who it is for, and how to try it",
         "runs scripts/readme_lint.py and resolves the long-paragraph and first-command warnings"
@@ -128,13 +130,25 @@
       "type": "quality",
       "prompt": "make our README more visual",
       "expected_behavior": [
-        "plans one visual per job (hero, per-feature proof, how-it-works diagram) rather than decoration, and uses tables and a Mermaid diagram where they carry information",
+        "plans one visual per job (big picture, per-feature proof, how-it-works) rather than decoration, and takes the first form that carries it: Markdown and typography (flow line, tables, emoji-led benefit list), then a Mermaid diagram, then a real capture",
+        "generates a compiled illustration only when the user asked for one or the structure fits neither a table nor a 12-node Mermaid diagram, says why in the summary, and never reuses a sample spec from the diagram skill",
         "references only image files that exist in the repo or that it created, with meaningful alt text; missing captures are listed as a shot list, not linked as broken images",
-        "makes a missing visual with the matching companion skill when it is installed (cast-storyboard for a mocked terminal demo, mermaid-draw or illustration-draw for a diagram) and commits its source beside the asset; when it is not installed, names the install instead of faking the asset",
+        "makes a missing visual with the matching companion skill when it is installed (cast-storyboard for a mocked terminal demo, mermaid-draw to check a Mermaid diagram) and commits its source beside the asset; when it is not installed, names the install instead of faking the asset",
         "keeps every generated visual in one theme (studio by default), lets only one of them move, and reuses existing marketing assets or automation in the project instead of starting a second set",
         "commits assets to the repo with relative paths and adds no third-party hosted widgets or hotlinked images",
         "uses a picture element or theme-safe background for logos and diagrams that break in dark mode",
-        "does not add a badge wall or emoji-decorated headings as a substitute for visuals"
+        "uses the README's own visual language (tables, details folds, one emoji opening each bullet of the benefits list) and adds no badge wall or emoji-decorated headings"
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "Write the README for this agent skill. We measured it: 20 of 20 runs passed with the skill and 14 to 18 of 20 without, on two models. Show what it does at a glance and show the numbers.",
+      "expected_behavior": [
+        "shows the whole as text under the hook: a one-line flow (what goes in, the skill, what comes out), not a generated overview image",
+        "puts the measured numbers in a results table (one row per model and round, the compared values side by side, the better value in bold) with the source and date in a caption line, and generates no chart image for them",
+        "lists the benefits as an emoji-led bullet list, never as a table with an emoji alone in a cell",
+        "uses only the numbers the user or the repo supplied and names where they come from",
+        "calls illustration-draw only if the user asks for an image, and says so in the summary"
       ]
     }
   ]

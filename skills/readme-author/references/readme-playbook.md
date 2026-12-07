@@ -34,14 +34,27 @@ a skimming visitor must be able to answer:
 2. **Why should I care?** (the benefit / why it beats what I use now)
 3. **How do I try it?** (copy-paste commands)
 
-Front-load all three: title, hook, badges, one visual, and the first command come
-before any philosophy, architecture, or feature catalog. Budgets for the top:
+Front-load all three, **whole before parts**. The top reads in layers, and a
+visitor who stops after any layer still has the point:
+
+| Layer | What it holds | Budget |
+|---|---|---|
+| **One line** | H1, hook, nav row, badges | the hook is one sentence |
+| **The big picture** | one overview block — a one-line flow or a parts table in plain Markdown, a small Mermaid diagram when the flow branches, for an app its best screen — and a pitch that says who it is for | ≤ 3 sentences |
+| **Benefits** | `What you get`: a list of 4–6 bullets, each an emoji, the outcome in bold, one line of how or proof | ~80 words |
+| **Try it** | prerequisites, first command, real output, then the demo | first command within ~300 words |
+
+The picture and the benefits come before the first command; philosophy,
+architecture and the feature catalog come after it. **Do not open on one
+command's output**: a terminal demo shows a part, and a stranger cannot place
+a part before seeing the whole. It belongs with the quick start, as proof that
+the command does what the page says. Budgets for the top:
 
 | Element | Budget | Why |
 |---|---|---|
 | Title | within the first 5 non-empty lines | The page must name itself before anything else. |
 | One sentence saying what it is | directly under the title, before the badges pile up | Big projects drift toward ~430 characters of logo and badge chrome before the first explanatory line — a pattern to avoid, not copy. |
-| Hero visual | within the first ~20 lines | The image is what a scanning eye stops on. |
+| Big picture (overview block) | within the first ~20 lines | It is what a scanning eye stops on, and it must show the whole. |
 | First copy-pasteable command | within ~300 words of prose | Half of the 30 most-starred CLI READMEs reach it within ~260 words, while their total length ranges from 125 to 16,549 words: **position beats length.** |
 
 Test it: read only the repo name, hook, and first paragraph. If a stranger cannot
@@ -64,7 +77,7 @@ the hook, the pitch paragraph, the Why section and the comparison.
 | **Audience** | Who is it for, in which situation? | "for [audience] who [situation]" in the pitch |
 | **Pain** | What does it remove or make possible? | the outcome in the hook |
 | **Alternative** | What do they use today, and what is honestly different? | Why section, comparison table, "when to use X instead" |
-| **Proof** | What can be shown: output, screenshot, benchmark, adopters, tests? | hero visual and the proof beside each claim |
+| **Proof** | What can be shown: output, screenshot, benchmark, adopters, tests? | the demo and the proof beside each claim |
 
 Rules:
 
@@ -74,7 +87,7 @@ Rules:
   counts, "trusted by" logos, testimonials, or benchmark numbers.
 - **Say who it is for.** Around nine in ten READMEs never do, at every project
   size. One clause fixes it and lets the wrong reader leave early.
-- **Proof sits next to the claim.** "Fast" → a number or chart with a link to
+- **Proof sits next to the claim.** "Fast" → a number with a link to
   the method. "Simple" → the three-line example. "Readable output" → the
   screenshot. A claim with no available proof is cut or reworded as a plain fact.
 - **Position against what the reader already knows** ("open-source alternative
@@ -110,23 +123,26 @@ section do another block's job.
 | # | Block | Sections | The block's job |
 |---|-------|----------|-----------------|
 | 1 | **Identity** | H1, hook, nav row, badges | Say what it is and for whom in one glance. H1 = project name, nothing else. |
-| 2 | **Proof** | Hero visual | Show it working before asking the reader to do anything. |
-| 3 | **Activation** | Quick start (install + first run + expected result) | Zero to "it works" with copy-paste commands. |
-| 4 | **Conviction** | Why / comparison, Features | Answer "why this one?" and "what else can it do?" in scannable form. |
-| 5 | **Expansion** | Usage examples, Commands or API surface, Configuration, How it works | Serve the reader who decided to use it. Link out for depth. |
-| 6 | **Reassurance** | FAQ, Limitations, Status | Remove the last doubts; be honest about fit and maturity. |
-| 7 | **Participation and governance** | Contributing + support links, License | Two short stubs that link to the real files. |
+| 2 | **Big picture** | Overview visual, pitch | Show the whole: what goes in, what comes out, who it is for. |
+| 3 | **Benefits** | What you get | Say what the reader gains, in outcomes, before any instruction. |
+| 4 | **Activation and proof** | Quick start (install + first run + expected result), then the demo | Zero to "it works" with copy-paste commands, and proof that it does. |
+| 5 | **Conviction** | Why / comparison, Features | Answer "why this one?" and "what else can it do?" in scannable form. |
+| 6 | **Expansion** | Usage examples, Commands or API surface, Configuration, How it works | Serve the reader who decided to use it. Link out for depth. |
+| 7 | **Reassurance** | FAQ, Limitations, Status | Remove the last doubts; be honest about fit and maturity. |
+| 8 | **Participation and governance** | Contributing + support links, License | Two short stubs that link to the real files. |
 
 Rules for the order:
 
-- **Conviction before instructions, but the command stays early.** Hook, hero
-  visual and at most three lines of "why" are the conviction that precedes the
-  quick start; the long form (feature table, comparison) follows it. For apps
+- **Conviction before instructions, but the command stays early.** Hook, big
+  picture and the benefits block are the conviction that precedes the quick
+  start; the long form (feature table, comparison) follows it. For apps
   with a heavy setup, the "first command" is the live-demo link, a one-line
   `docker run`, or a download button, and the feature grid may come before
   self-hosting steps.
 - Never place governance or participation content above activation.
 - Small projects may stop after Conviction — omit sections rather than pad them.
+- Benefits, Features and Commands never restate each other: with a benefits
+  list and a commands table, keep a Features table only for what neither says.
 - When several install or usage paths exist, flag one "(Recommended)" and
   demote the rest.
 - If the project is beta, experimental, or unmaintained, say so in a Status
@@ -150,7 +166,9 @@ Cover what a stranger needs, and give each section its densest honest form.
 | Section | The visitor's question | Compact form | Lib | CLI | App |
 |---|---|---|---|---|---|
 | Hook + who it is for | What is it, is it for me? | one sentence + a pitch of ≤ 3 sentences | ● | ● | ● |
-| Hero visual | Does it work, what does it look like? | one screenshot or GIF; library: code with its real output | ○ | ● | ● |
+| Big picture | What is the whole thing? | a flow line or a parts table; a small Mermaid diagram; an app's best screen | ● | ● | ● |
+| Benefits | What do I get? | `What you get`: 4–6 emoji-led bullets, outcome in bold | ● | ● | ● |
+| Demo | Does it work? | mocked terminal GIF or code with real output, after the first command | ○ | ● | ○ |
 | Quick start | How do I try it? | prerequisites line + one block of ≤ 5 commands + expected result | ● | ● | ● |
 | Why / comparison | Why this over what I use? | three bullets, or a ≤ 5-row table | ● | ○ | ○ |
 | Features | What else can it do? | table: feature → what you get → link | ● | ● | ● |
@@ -177,10 +195,21 @@ Cover what a stranger needs, and give each section its densest honest form.
 | Several screenshots | an HTML table, 2–3 per row, caption under each | a vertical stack of full-width images |
 | Fit and limits | a two-column "use it when / look elsewhere when" table | a disclaimer paragraph |
 
-**Link out instead** when: it is a full API or option reference; a section runs
-past about one screen and is not the quick start; you are adding a sixth
-`<details>` block; or only maintainers need it (release process, architecture
-decisions). Moving is not deleting — every moved section leaves a one-line link.
+**Compact means fewer words.** Folding the old text away unchanged, or
+parking it in a new `docs/` file, compacts nothing: the first leaves a
+900-line file, the second an empty page. On a rewrite every old section keeps
+a place, in its densest form, and the whole file lands at about 250–400 lines,
+folds included:
+
+| The old section is… | In the new README |
+|---|---|
+| depth `docs/` already holds (reference, concepts, configuration) | a one-line gist, at most one small table or code block, and a link |
+| detail only the README has (a walkthrough, a checklist, a conflict table) | condensed, in a `<details>` fold under its section |
+| repetition, filler, a second telling of the same thing | cut, and named in the summary |
+
+`readme_lint.py README.md --before OLD_README.md` lists every old section with
+no counterpart and warns when under a third of the old words remain: restore
+those sections compactly, or say in the summary where each went and why.
 
 **Emphasis by project type** — same map, different weight:
 
@@ -263,9 +292,12 @@ working, facts in tables, structure in a diagram. Plan one visual per job:
 
 | Job | Visual | Where |
 |---|---|---|
-| Show it working (hero) | App: screenshot of the best screen. CLI: mocked terminal GIF of one task. Library: code block with its real output. Agent skill, plugin or MCP server: a storyboarded session. Service or pipeline with no UI: a compiled architecture or before/after illustration. A chart, if the pitch is a number. | Directly under the hook and badges |
+| Show the whole (the big picture) | A one-line flow (input → project → outcome), or a table that names every part. A small Mermaid diagram when the flow branches, loops or crosses actors. App: screenshot of the best screen. | Directly under the hook and badges |
+| Prove the first run (the demo) | CLI: mocked terminal GIF of one task. Library: code block with its real output. Agent skill, plugin or MCP server: a storyboarded session. | Right after the first command, never as the opener |
+| Name the benefits | Emoji-led `What you get` bullet list | Under the picture and the pitch |
 | Prove a feature | One tight screenshot or short clip per headline feature | Beside that feature: table cell, grid, or under its heading |
-| Explain how it works | Mermaid diagram (a compiled illustration when the flow itself is the pitch) | How it works |
+| Explain how it works | Numbered steps when the flow is a straight line; a Mermaid diagram when it branches | How it works |
+| Show measured results | Results table: one row per case, the winning value in bold, source and date in a caption line. A stat strip for two to four headline figures | Beside the claim they prove |
 | Summarize and compare | Tables | Features, comparison, configuration |
 | Identity | Logo (≤ ~120 px), dark/light variants | Hero |
 
@@ -274,7 +306,71 @@ measured READMEs (20% of 0–10-star projects have one, 61% above 5,000). That i
 a correlation, not a growth lever — the reason to add a visual is that it
 answers "what does this do" faster than prose.
 
-Rules for every visual:
+### Text first, then Mermaid, then an image
+
+Take the first rung that carries the information. Text renders on every
+host, follows the reader's light or dark theme, can be searched, copied and
+diffed, and is fixed by editing a line. An image is none of these.
+
+| Rung | Use it for | Forms |
+|---|---|---|
+| 1. Markdown and typography | the whole in one line, a set of parts, benefits, numbers, steps, structure | flow line, parts table, emoji-led list, results table, stat strip, numbered steps, file tree, `<details>` |
+| 2. Mermaid | relations a line of text cannot hold: a branch, a loop, several actors | `flowchart`, `sequenceDiagram` |
+| 3. A real capture | what the product looks like or prints | screenshot, mocked terminal GIF, short clip |
+| 4. A compiled illustration | the rare structure that is the pitch and fits neither a table nor 12 Mermaid nodes; or the user asks for one | `illustration-draw` |
+
+**Rung 1 forms** (blocks in `readme-templates.md`):
+
+- **Flow line** — the default big picture for a tool with an input and an
+  output. One blockquote line of three or four bold segments joined by `→`,
+  each opened by one emoji:
+  `> 📂 **Dotfiles in a Git repo** → 🔗 **dotsync** → ✅ **the same shell on every machine**`
+- **Parts table** — for a project that is a set of parts (a toolkit, a
+  collection, a monorepo): every part and what it is for, in at most seven
+  rows; past seven, name the groups first. Plain cells, no emoji.
+- **Numbers** — a comparison (the same measure across cases, or against an
+  alternative) is a results table: one row per case, the compared values
+  side by side, the winning value in bold, source and date in a `<sub>`
+  line under it. Two to four figures of different kinds (a time, a count,
+  a size) are a stat strip: the figures in the header row, what each one
+  counts in the row below. A handful of numbers never needs a chart image —
+  four rows of "14/20 → **20/20**" read faster as a table than as a
+  dumbbell chart, and stay copyable.
+- **Emphasis is the typography.** Bold the one value per row a skimmer must
+  see; `code` for what is typed, `<kbd>` for keys, `<sub>` for captions and
+  sources, a blockquote for the one line that must not be missed. One
+  emphasis per line: bold everywhere is bold nowhere.
+- **Emoji open the benefit bullets and the flow-line segments, nowhere
+  else.** Never alone in a table cell, never in a heading.
+
+**Rung 2: a Mermaid diagram that reads at README width.**
+
+- At most 7 nodes for the big picture, 12 anywhere. Labels of one to three
+  words; label an edge only where the relation is not obvious.
+- `flowchart LR` while the longest path has four nodes or fewer, `TB` past
+  that: GitHub scales a wide diagram down to the column and its text becomes
+  too small to read.
+- One shape per role: rounded for what the reader brings or gets, a box for
+  a step, a cylinder for a store. At most two subgraphs.
+- `accTitle` (the takeaway) and `accDescr` (one sentence that walks the
+  arrows) are the diagram's alt text.
+- One highlighted node, the project itself:
+  `classDef focus fill:#FFE27A,stroke:#232F3E,color:#232F3E` (the `studio`
+  accent behind ink). It sets fill and text together, so it reads in light
+  and dark; everything else follows GitHub's own theme. No pinned colour
+  block in a README.
+
+**Rung 4 is the exception, and the summary has to justify it.** A compiled
+illustration earns its place when the user asks for one, or when the
+structure itself is the pitch — nested boundaries, more relations than 12
+nodes hold — and rungs 1 and 2 were tried. In → out, three steps, a
+before/after pair, a handful of numbers and a list of parts are never that
+case. When one is made, its content comes from this project's brief: a
+sample spec from the diagram skill teaches the format, and a README image
+that keeps a sample's entities, layout or step count shows the skill, not
+the project.
+
+### Rules for every visual
 
 - **One idea per visual.** Crop tight, use realistic fake data, and redact
   with solid boxes (blur can be reversed; git history keeps every version).
@@ -313,9 +409,15 @@ Rules for every visual:
   the maintainer does not control; in 2026 several of the most-embedded ones
   were paused, froze on stale data, or shut down. A broken widget shows a broken
   image; a frozen one silently shows old numbers. Default to none.
-- **Emoji**: optional as row icons in a feature table (one consistent set).
-  Not in headings — they change the heading's anchor and read as generated — and
-  not as decoration on every bullet.
+- **Emoji**: one opens each bullet of the benefits list and each segment of the flow line (one consistent set).
+  They make a text page scannable the way icons do on a landing page. Not
+  alone in a table cell, where they read as decoration. Not in headings — they change
+  the heading's anchor and read as generated — and not as decoration on every
+  bullet.
+- **Visual in README style.** Tables, `<details>` folds, a Mermaid diagram, a
+  short file tree and the emoji icons are the page's own visual language and
+  survive every renderer; prefer them to another image when they carry the
+  same information.
 - **Refresh with releases.** Name files by feature and re-capture when the UI
   changes; a stale screenshot is worse than none.
 - **Other renderers**: PyPI does not resolve relative image paths — a README
@@ -334,8 +436,8 @@ and fall back as the last column says.
 | Visual | Make it with | Commit | Without the skill |
 |---|---|---|---|
 | Terminal demo — CLI, agent, skill or plugin | `cast-storyboard` → `cast-render` (mocked) | `docs/demo/demo.json` + `demo.gif` | Real output in a code block |
-| How it works, in Markdown | `mermaid-draw` | the fenced block in the README | The Mermaid block in `readme-templates.md` |
-| Hero, architecture, before/after or numbers image for a project with no UI | `diagram-brief` → `illustration-draw` (→ `diagram-animate` for a build GIF) | `docs/assets/<name>.png` + `<name>.spec.json` | Mermaid diagram |
+| Big picture or how it works, as a diagram | the Mermaid pattern under "Text first", checked with `mermaid-draw` | the fenced block in the README | The Mermaid block in `readme-templates.md` |
+| A compiled illustration — the last rung only ("Text first" above) | `diagram-brief` → `illustration-draw` | `docs/assets/<name>.png` + `<name>.spec.json` | Mermaid diagram |
 | Web-app screenshots and tour | `walkthrough-storyboard` → `walkthrough-record` | `docs/assets/` PNG, GIF or mp4 | One clean hand-captured screenshot |
 | A real terminal run — only when the user asks for one | `tape-demo` (scripted), or `cast-record` → `cast-redact` → `cast-render` (captured) | the `.tape` or redacted `.cast` + `.gif` | Shot list |
 
@@ -364,8 +466,8 @@ a session, so the demo is deterministic and carries no machine state.
   keep in sync.
 
 **One theme for every visual: `studio`.** It is the diagram skills' built-in
-look (no `--design-system` flag) and the default for illustrations, the
-Mermaid config and the terminal demo alike. Use another theme only when the
+look (no `--design-system` flag) and the default for the terminal demo, the
+Mermaid highlight and any illustration alike. Use another theme only when the
 user names one or the repo ships its own `design-system.md` — then every
 visual follows that one.
 
@@ -399,20 +501,21 @@ For another theme, fill the same 18 slots from its design-system tokens:
   add the README assets to that pipeline, and derive the README visuals from
   the same sources. Never start a second, differently styled set.
 - The sources you create feed the rest: the storyboard renders as a video
-  segment, and the illustration spec compiles again at 1280×640
+  segment, and an illustration spec, where one exists, compiles again at 1280×640
   (`"canvas": {"w": 1280, "h": 640}`) for the repository's social preview
   (`repo-discoverability`) and for launch posts.
 
 What the diagram skills need from you:
 
-- **`mermaid-draw`** lints and reviews the diagram source and pins the
-  theme's colours in a config block of about 25 lines. That fixes a light
-  palette: list "check the diagram on github.com in dark mode" for the user,
-  and use the compiled illustration instead if it does not read there.
-- **`illustration-draw`** compiles a JSON spec into a designed SVG and PNG
-  (architecture with numbered steps, flow, compare, before/after, timeline,
-  metrics). Its router sends README work to Mermaid, so ask for it
-  explicitly: "a committed image for the README hero". Embed the PNG render,
+- **`mermaid-draw`** is optional here: write the block from the pattern
+  above and use the skill for its lint. By default it also pins the
+  theme's colours in a config block of about 25 lines, a light palette
+  GitHub's dark mode cannot adapt — leave that out (its "no config pin"
+  warning is expected), keep the one `classDef` highlight, and do not
+  commit the `diagram-design/` brief folder it writes.
+- **`illustration-draw`**, on the last rung only, compiles a JSON spec into
+  a designed SVG and PNG. Its router sends README work to Mermaid, so ask
+  for it explicitly: "a committed image for the README". Embed the PNG render,
   not the SVG — SVG text is drawn with each viewer's fonts. Pass only numbers
   the repo or the user supplies. The image carries its own background, so it
   needs no `<picture>`; if the user asks for a dark variant, compile the same
@@ -421,8 +524,8 @@ What the diagram skills need from you:
 - **Every skill names the binaries it needs** (`agg`, Graphviz `dot`, Chrome
   for animated exports). Ask before installing anything, including the
   one-time `--allow-install` some scripts request.
-- A user can also run the whole diagram chain themselves with
-  `/illustrate <idea>` — put that in the shot list when you cannot draw now.
+- An illustration is warranted and you cannot draw now? Put
+  `/illustrate <idea>` in the shot list; the user runs the chain themselves.
 
 Also:
 
@@ -489,7 +592,7 @@ This section decides whether people actually try the project.
 | Intro block (title → pitch) | 50–120 words |
 | Whole README | No word quota: cover the map, keep each section in its compact form. Typical results: ~300–800 words for a small tool, ~800–1,500 for a library or app with full coverage |
 | A section longer than about one screen | Compact it (table, `<details>`) or link out |
-| Longer than ~400 lines | Add an explicit table of contents or split content into `docs/` |
+| Longer than ~400 lines with its folds closed | Fold long-tail detail into `<details>`, or add an explicit table of contents |
 | Hard platform limit | GitHub truncates rendered READMEs above **500 KiB** — overstuffing silently hides content |
 
 - Measured READMEs of popular projects are neither short nor uniform — a median
@@ -542,7 +645,7 @@ This section decides whether people actually try the project.
   non-GitHub renderer.
 - Plain English, minimal jargon, honest scope.
 - **Avoid the generated look**: a heading for every two lines, emoji on
-  headings and bullets, a bold lead-in on every bullet, trailing parentheticals.
+  headings and bullets, a bold lead-in on every bullet outside the benefits list, trailing parentheticals.
   Readers now discount READMEs that look machine-written, fairly or not.
 - **De-slop pass after drafting.** If the noslop skills are installed, run
   `/slop-lint` to score the draft and `/deslop` to rewrite flagged spans;
@@ -603,11 +706,11 @@ Fix these on sight:
 | **Screenshots of text** (terminal output or code as an image) | Not searchable, not copyable, unreadable in the wrong theme | Code blocks |
 | **Feature paragraph or 15-bullet list** | Unscannable; nothing stands out | Feature table: feature → what you get → link |
 | **"AI slop" verbosity** — generic filler ("It's worth noting that…", "This ensures that…"), emoji-spam headers, bullets for everything, sections that restate each other | Flags the README as auto-generated and unreviewed; readers treat over-polish as a *negative* signal | Cut filler, keep only sentences that inform an install/usage/evaluation decision; hand-verify every command |
-| **Marketing prose before proof** | Visitors bounce before reaching the install command | Hero visual + quick start above the long-form pitch |
+| **Marketing prose before proof** | Visitors bounce before reaching the install command | Big picture, benefits and quick start above the long-form pitch |
 | **Stale install steps** (commands that don't match the scripts, missing env vars, old package manager) | Erodes trust faster than no README at all | Fresh-clone loop before every release; update the README in the same PR as the change |
 | **Changelog-in-README** (version history inline) | Bloats the page, drowns the landing content | Keep a `CHANGELOG.md` / Releases page and link to it |
 | **"See the docs" for installation** | Adds friction at the exact moment of highest intent | Inline the default install + first example, always |
-| **Wall of text, no navigation** over ~400 lines | Unscannable; readers can't find their section | Tables, `<details>`, a nav row; a TOC or a split into `docs/` |
+| **Wall of text, no navigation** over ~400 lines | Unscannable; readers can't find their section | Tables, `<details>`, a nav row; a TOC when ~400 lines still show with the folds closed |
 | **Broken images / dead links / red badges** | Signals abandonment | Check all links and rendering at release time |
 | **Unstated project status or limits** | The wrong users adopt it and feel misled | An honest Status line and a Limitations list |
 
@@ -649,7 +752,9 @@ Run before merging any README:
 - [ ] H1 matches the project/repo name; the hook states outcome + differentiator
 - [ ] The first screen says who it is for; intro block is 50–120 words, no hype words
 - [ ] At most 5 functional badges, all rendering (license badge may be static)
-- [ ] A hero visual above the fold, and every headline claim has proof beside it
+- [ ] The big picture above the fold, an emoji-led benefits block before the first command, the demo after it, and proof beside every headline claim
+- [ ] No generated image where a flow line, a table or a Mermaid diagram carries the same information; numbers sit in a table with their source
+- [ ] On a rewrite: `readme_lint.py README.md --before OLD_README.md` reports nothing that is not accounted for
 - [ ] First copy-pasteable command within ~300 words of prose
 - [ ] Install commands verified via fresh-clone on a clean machine; prerequisites stated right before them
 - [ ] Quick start reaches a visible "it works" in ≤ 5 steps / ~2 minutes, with the real output shown

@@ -2,6 +2,7 @@
 """Lint a README against the structural rules in references/readme-playbook.md.
 
 Usage: readme_lint.py [path/to/README.md]   (default: ./README.md)
+       readme_lint.py README.md --before OLD_README.md   (a rewrite: what was not carried over)
        readme_lint.py --self-test
 Prints ERROR/WARN lines; exit 1 if any ERROR, else 0. Stdlib only.
 """
@@ -29,6 +30,11 @@ BADGE_URL_RE = re.compile(
 )
 # Deploy/store buttons are remote by nature, like badges; they are not hotlinked screenshots.
 BUTTON_URL_RE = re.compile(r"/button\b|deploy[-_]?button|/badges?/|app-?store|play\.google", re.I)
+# The logo or icon in the hero is identity, not the opening visual.
+ICON_URL_RE = re.compile(r"(^|/)(icon|logo)[^/]*$", re.I)
+# Text first: a table (its delimiter row) or a flow line (a blockquote with an arrow)
+# is visual structure, as a diagram or a screenshot is.
+TEXT_VISUAL_RE = re.compile(r"^(?=.*\|)[ \t|:-]*-{3,}[ \t|:-]*$|^[ \t]*>.*→", re.M)
 ALERT_RE = re.compile(r"^\s*>\s*\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]", re.I)
 GITHUB_HOST_RE = re.compile(r"(^|\.)(github\.com|githubusercontent\.com)$", re.I)
 PLACEHOLDER_ANGLE_RE = re.compile(
@@ -151,7 +157,12 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
     images = find_images(body)
     checked: set[tuple[int, str]] = set()
     badge_count = 0
-    has_visual = has_diagram or "github.com/user-attachments/" in body  # uploaded video
+    shown: list[tuple[int, str]] = []  # content images, in page order
+    has_visual = (
+        has_diagram
+        or "github.com/user-attachments/" in body  # uploaded video
+        or bool(TEXT_VISUAL_RE.search(body))
+    )
     for line_no, kind, alt, url, linked in images:
         remote = is_remote(url)
         host = (urlsplit(url if "://" in url else "https:" + url).hostname or "") if remote else ""
@@ -162,6 +173,8 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
             continue
         button = remote and BUTTON_URL_RE.search(url)
         has_visual = has_visual or not button
+        if not button and not ICON_URL_RE.search(url):
+            shown.append((line_no, url))
         if kind == "md" and not alt.strip():
             warns.append(f"line {line_no}: image has empty alt text - say what it shows")
         elif kind == "img" and alt is None:  # alt="" is a deliberate decorative image
@@ -177,6 +190,14 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
         if target is not None and not target.exists():
             checked.add((line_no, url))
             errors.append(f"line {line_no}: image file missing: {url}")
+    # Whole before parts: the first visual is the overview, the clip proves the quick start.
+    shown.sort()
+    clip_first = bool(shown) and shown[0][1].lower().endswith(".gif")
+    if clip_first and any(not u.lower().endswith(".gif") for _n, u in shown[1:]):
+        warns.append(
+            f"line {shown[0][0]}: the page opens on a clip while an overview image comes "
+            "later - lead with the big picture, put the demo after the first command"
+        )
     if badge_count > MAX_BADGES:
         errors.append(
             f"{badge_count} badges in the top block - cap at {MAX_BADGES} trust badges "
@@ -184,8 +205,8 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
         )
     if not has_visual:
         warns.append(
-            "no visual (screenshot, GIF, or Mermaid diagram) - show the project working; "
-            "for a pure library a code block with its output is the visual"
+            "no visual structure (flow line, table, Mermaid diagram, screenshot or demo) - "
+            "prose and code alone are hard to scan; try text and Mermaid before an image"
         )
 
     # The first copy-pasteable command must come early: position beats total length.
@@ -264,13 +285,57 @@ def lint(path: Path) -> tuple[list[str], list[str]]:
         warns.append(f"{alerts} alerts - more than {MAX_ALERTS} per README stop standing out")
 
     # Length and TOC.
-    if len(lines) > 400:
+    # What a visitor scrolls is the page with its folds closed.
+    visible, depth = 0, 0
+    for ln in lines:
+        depth += ln.lower().count("<details")
+        visible += depth == 0
+        depth -= ln.lower().count("</details>")
+    if visible > 400:
         has_toc = any(re.search(r"(table of contents|^contents\b)", h[2], re.I) for h in headings)
         if not has_toc:
             warns.append(
-                f"README is {len(lines)} lines with no TOC - add one or move depth into docs/"
+                f"README shows {visible} lines with its folds closed and has no TOC - "
+                "fold long-tail detail into <details>, or add a TOC"
             )
     return errors, warns
+
+
+def section_titles(text: str) -> list[str]:
+    """Section headings (## and deeper) outside code fences."""
+    out, fenced = [], False
+    for ln in text.splitlines():
+        if FENCE_RE.match(ln.lstrip()):
+            fenced = not fenced
+        elif not fenced and (m := HEADING_RE.match(ln)) and len(m.group(1)) >= 2:
+            out.append(m.group(2).strip())
+    return out
+
+
+def coverage(new: Path, old: Path) -> list[str]:
+    """Old sections with no counterpart in the new README: compact in place, do not evict."""
+
+    def words(s: str) -> set[str]:
+        return set(re.findall(r"[a-z0-9]{4,}", s.lower()))
+
+    new_text = new.read_text("utf-8", errors="replace")
+    have = words(new_text)
+    out = []
+    for title in section_titles(old.read_text("utf-8", errors="replace")):
+        need = words(title)
+        if need and len(need & have) / len(need) < 0.6:
+            out.append(f"not carried over: section {title!r} of {old.name} - restore it compactly")
+    kept = prose_total(new_text) / max(1, prose_total(old.read_text("utf-8", errors="replace")))
+    if kept < 0.33:
+        out.append(
+            f"only ~{kept:.0%} of the old README's words remain - keep each section in "
+            "compact form (gist, table, a fold for README-only detail) and list what was cut"
+        )
+    return out
+
+
+def prose_total(text: str) -> int:
+    return sum(prose_words(ln) for ln in text.splitlines())
 
 
 def self_test() -> int:
@@ -334,9 +399,18 @@ graph LR; A-->B
         (root / "README.md").write_text(good)
         errors, warns = lint(root / "README.md")
         assert not errors and not warns, (errors, warns)
+        # A rewrite that opens on a clip and evicts a section.
+        (root / "demo.gif").write_bytes(b"")
+        (root / "OLD.md").write_text(good + "\n## Retrieval ladder\n\n" + "detail " * 400)
+        (root / "README.md").write_text(
+            good.replace("<picture>", "![Proj running](demo.gif)\n\n<picture>")
+        )
+        _, order = lint(root / "README.md")
+        moved = coverage(root / "README.md", root / "OLD.md")
+        assert not coverage(root / "OLD.md", root / "OLD.md")
         (root / "README.md").write_text(bad)
         errors, warns = lint(root / "README.md")
-    out = "\n".join(errors + warns)
+    out = "\n".join(errors + warns + order + moved)
     for expected in (
         "6 badges in the top block",
         "image file missing: missing.png",
@@ -349,9 +423,24 @@ graph LR; A-->B
         "first code block comes after",
         "alert inside <details>",
         "3 alerts",
+        "opens on a clip",
+        "not carried over: section 'Retrieval ladder'",
+        "of the old README's words remain",
     ):
         assert expected in out, f"missing {expected!r} in:\n{out}"
     assert "no visual" not in out, out
+    # Text first: a flow line or a table counts as the visual; prose and code alone do not.
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "README.md"
+        for top, flagged in (
+            ("Hook.", True),
+            ("> 📂 **input** → ⚙️ **Proj** → ✅ **outcome**", False),
+            ("| Case | Before | After |\n|---|---:|---:|\n| Parse | 412 ms | **96 ms** |", False),
+            ("Hook.\n\n---\n\nMore.", True),  # a horizontal rule is not a table
+        ):
+            page.write_text(f"# Proj\n\n{top}\n\n```bash\nproj run\n```\n")
+            got = any("no visual" in w for w in lint(page)[1])
+            assert got is flagged, (top, got)
     print("self-test OK")
     return 0
 
@@ -359,11 +448,22 @@ graph LR; A-->B
 def main() -> int:
     if sys.argv[1:] == ["--self-test"]:
         return self_test()
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("README.md")
+    args = sys.argv[1:]
+    before = None
+    if "--before" in args:
+        at = args.index("--before")
+        before = Path(args[at + 1]) if at + 1 < len(args) else None
+        del args[at : at + 2]
+        if before is None or not before.is_file():
+            print("ERROR: --before needs the old README file")
+            return 1
+    path = Path(args[0]) if args else Path("README.md")
     if not path.is_file():
         print(f"ERROR: {path} not found")
         return 1
     errors, warns = lint(path)
+    if before:
+        warns += coverage(path, before)
     for e in errors:
         print(f"ERROR: {e}")
     for w in warns:
