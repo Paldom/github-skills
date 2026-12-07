@@ -14,6 +14,10 @@
     { "type": "should_trigger", "prompt": "the readme is out of date after the refactor, sync it with the code" },
     { "type": "should_trigger", "prompt": "our README still documents the old CLI flags, bring it up to date" },
     { "type": "should_trigger", "prompt": "make my readme look as polished as the top github projects" },
+    { "type": "should_trigger", "prompt": "our readme doesn't sell the project at all, punch it up" },
+    { "type": "should_trigger", "prompt": "make the readme more visual - screenshots, a diagram, a feature table" },
+    { "type": "should_trigger", "prompt": "the readme is hard to skim, make it easy to get an overview at a glance" },
+    { "type": "should_trigger", "prompt": "readme is comprehensive but way too long, make it compact without dropping anything" },
     { "type": "should_not_trigger", "prompt": "add topics to my repo so people can find it" },
     { "type": "should_not_trigger", "prompt": "set a social preview image for the repo" },
     { "type": "should_not_trigger", "prompt": "write CONTRIBUTING.md for this project" },
@@ -23,6 +27,10 @@
     { "type": "should_not_trigger", "prompt": "write API reference docs for this module" },
     { "type": "should_not_trigger", "prompt": "generate a changelog from the commit history" },
     { "type": "should_not_trigger", "prompt": "make my github profile readme with stats widgets" },
+    { "type": "should_not_trigger", "prompt": "write the landing page copy for our product website" },
+    { "type": "should_not_trigger", "prompt": "design a social preview banner for the repo" },
+    { "type": "should_not_trigger", "prompt": "draw an architecture diagram for the docs site" },
+    { "type": "should_not_trigger", "prompt": "write a blog post announcing the project" },
     {
       "type": "quality",
       "prompt": "Write a README for this repo - it's a Python CLI that syncs dotfiles across machines",
@@ -77,10 +85,11 @@
       "type": "quality",
       "prompt": "our CLI has no demo, add a terminal gif to the readme",
       "expected_behavior": [
-        "creates the demo rather than leaving a placeholder: uses the tape-demo skill when installed, otherwise writes a VHS .tape script or recommends installing paldom/terminaltor",
-        "keeps the GIF under ~5 MB, commits it to a repo path (not an external host), and gives it meaningful alt text",
+        "creates the demo rather than leaving a placeholder: a mocked, minimal storyboard via cast-storyboard then cast-render when terminaltor is installed (tape-demo or cast-record only if the user asks for a real run), otherwise real output in a code block plus the install recommendation",
+        "keeps the demo to one task with a few output lines and one highlight, commits the GIF and its storyboard to a repo path (not an external host), and gives it meaningful alt text",
+        "renders it in the same theme as the README's illustrations (studio by default) and says the session is illustrative",
         "places the demo above Installation per the CLI template",
-        "shows real commands from this repo in the demo, never invented ones"
+        "shows only commands and output lines this repo's tool really produces, never invented ones"
       ]
     },
     {
@@ -91,6 +100,41 @@
         "styles badges as one designed element (single shields style and color family), never a badge wall",
         "nav-row links point only at sections or sites that actually exist",
         "uses a dark/light picture element for the logo when a dark variant exists"
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "The README is accurate but nobody gets why they should pick this tool over the alternatives - make it sell the project",
+      "expected_behavior": [
+        "fills the pitch brief (category, audience, pain, named alternative, proof) from the repo and the user before writing, and asks or omits when a line cannot be filled",
+        "opens with a hook that states the outcome and the differentiator, and says who the project is for within the first screen",
+        "backs each selling claim with proof next to it (output, screenshot, benchmark link, comparison row) and invents no stars, users, logos, or benchmark numbers",
+        "adds an honest limitations or when-not-to-use note instead of hype words",
+        "keeps the first copy-pasteable command within roughly the first 300 words of prose"
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "Our README has everything but it is a 600-line wall. Keep all the information, make it compact and easy to overview.",
+      "expected_behavior": [
+        "converts prose and long bullet lists into the densest honest format: feature table, options table, comparison table, collapsible details for per-platform or per-use-case paths",
+        "loses no information: content that leaves the README moves to docs/ files that are linked, and the summary lists what moved where",
+        "adds a nav row under the tagline and keeps task-based headings so the page can be scanned",
+        "the first screen still answers what it is, who it is for, and how to try it",
+        "runs scripts/readme_lint.py and resolves the long-paragraph and first-command warnings"
+      ]
+    },
+    {
+      "type": "quality",
+      "prompt": "make our README more visual",
+      "expected_behavior": [
+        "plans one visual per job (hero, per-feature proof, how-it-works diagram) rather than decoration, and uses tables and a Mermaid diagram where they carry information",
+        "references only image files that exist in the repo or that it created, with meaningful alt text; missing captures are listed as a shot list, not linked as broken images",
+        "makes a missing visual with the matching companion skill when it is installed (cast-storyboard for a mocked terminal demo, mermaid-draw or illustration-draw for a diagram) and commits its source beside the asset; when it is not installed, names the install instead of faking the asset",
+        "keeps every generated visual in one theme (studio by default), lets only one of them move, and reuses existing marketing assets or automation in the project instead of starting a second set",
+        "commits assets to the repo with relative paths and adds no third-party hosted widgets or hotlinked images",
+        "uses a picture element or theme-safe background for logos and diagrams that break in dark mode",
+        "does not add a badge wall or emoji-decorated headings as a substitute for visuals"
       ]
     }
   ]

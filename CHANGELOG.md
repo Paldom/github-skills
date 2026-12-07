@@ -7,6 +7,43 @@ versioning: [SemVer](https://semver.org) on the plugin manifest
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-07
+
+### Changed
+- `readme-author` now writes READMEs that sell the project: a five-line pitch
+  brief (category, audience, pain, alternative, proof) before any text, a
+  first-screen budget (first command within ~300 words of prose), a coverage
+  map that pairs every section with its compact form (feature, comparison and
+  option tables, `<details>`, Mermaid), and a visual plan of one self-hosted
+  visual per job. Templates rebuilt around hook → proof → first command, with
+  new feature-table, comparison, fit-check, screenshot-grid and FAQ blocks.
+  Distilled from a ~1,000-source research pack on GitHub READMEs (2026
+  measurements of top repositories; GitHub and PyPI rendering docs).
+- `readme-author` makes a missing visual instead of leaving the slot empty:
+  it routes each one to the companion skill that builds it from a source file
+  and keeps that source beside the asset. Terminal demos are mocked and
+  minimal (`cast-storyboard` → `cast-render` from `Paldom/terminaltor`:
+  nothing runs, a few real output lines, one highlight, labelled
+  illustrative); diagrams come from `Paldom/diagram-skills` (`mermaid-draw` in
+  Markdown, `illustration-draw` for a committed hero or architecture image).
+- One theme for every generated visual: `studio` by default, with a terminal
+  palette derived from the same design tokens so the demo matches the
+  illustrations. One visual moves per README, and existing marketing assets or
+  automation in a project are reused instead of duplicated.
+- `repo-discoverability` points the social preview at the README hero's
+  illustration spec (recompiled at 1280×640) so the share card matches.
+- `readme_lint.py` checks more of what the playbook asks for: HTML `<img>` and
+  `<picture>` images (missing files, alt text, hotlinks), a README with no
+  visual, how deep the first code block sits, long paragraphs, nested or
+  excess alerts, and relative targets of HTML `<a href>` links. `--self-test`
+  exercises the rules.
+
+### Fixed
+- `readme_lint.py` rejected the hero stack the skill itself recommends
+  (`<h1 align="center">` was not recognized as the H1), did not count HTML
+  badges toward the cap, and reported root-relative targets (`/docs/x.png`)
+  as missing.
+
 ## [0.5.0] - 2026-08-31
 
 ### Added

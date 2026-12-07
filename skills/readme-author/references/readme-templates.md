@@ -1,8 +1,9 @@
 # README Templates: Library, CLI Tool, Web App
 
-Three complete, copy-adapt README skeletons. Pick one, paste it, replace every
-`<angle-bracket>` placeholder, then delete any section that does not apply —
-never leave an empty stub heading in the final file.
+Three complete, copy-adapt README skeletons built to sell the project: hook,
+proof, first command, then full coverage in compact form. Pick one, paste it,
+replace every `<angle-bracket>` placeholder, then delete any section that does
+not apply — never leave an empty stub heading in the final file.
 
 ## Contents
 
@@ -11,145 +12,181 @@ never leave an empty stub heading in the final file.
 - [Template: library or package](#template-library-or-package)
 - [Template: CLI tool](#template-cli-tool)
 - [Template: web app](#template-web-app)
+- [Table and diagram blocks](#table-and-diagram-blocks-copy-adapt)
 - [Hero and polish blocks](#hero-and-polish-blocks-copy-adapt)
 - [Post-paste checklist](#post-paste-checklist)
 
 ## How to pick a template
 
-| Project type | Pick when | Demo slot placement | Emphasize | De-emphasize |
+| Project type | Pick when | Hero visual | Emphasize | De-emphasize |
 |---|---|---|---|---|
-| **Library / package** | Code others import (npm, PyPI, crate, gem, SDK) | Installation first; the demo is the smallest runnable code example right after it | Install one-liner, API surface, linked examples | Heavy visuals, roadmap prose |
-| **CLI tool** | A binary or command users run in a terminal | Terminal GIF/screenshot near the top, before Installation | Copy-paste install, command table, exit codes | Web-app-style screenshots |
-| **Web app** | A hosted or self-hosted application with a UI | Live demo link + screenshot at the top, before setup | Live demo, env-var setup, tech stack, deployment | Deep API reference (link out instead) |
+| **Library / package** | Code others import (npm, PyPI, crate, gem, SDK) | The smallest runnable example with its real output, right under the pitch | Install one-liner, why-over-alternatives, API surface, linked examples | Heavy visuals, roadmap prose |
+| **CLI tool** | A binary or command users run in a terminal | Terminal GIF of one task, above Install | Copy-paste install per platform, real output, command table | Web-app-style screenshots |
+| **Web app** | A hosted or self-hosted application with a UI | Screenshot of the best screen + live demo link, above everything else | Feature grid with screenshots, env-var table, how-it-works diagram | Deep API reference (link out instead) |
 
 ## Rules that apply to every template
 
-- **Top block is fixed**: H1 matching the repo name, a one-sentence value
-  proposition, 3–4 badges, then the type-appropriate demo slot. A visitor must
-  be able to answer "what is this, why should I care, how do I try it" within
-  the first screen.
-- **Badges**: cap at 3–5 trust signals (build, version, license, coverage).
+- **The top block is fixed**: H1 matching the repo name → bold hook → nav row →
+  up to 5 badges → hero visual → a pitch paragraph that says who it is for. A
+  visitor must be able to answer "what is this, is it for me, why should I
+  care, how do I try it" within the first screen.
+- **Every selling line needs a source.** Hooks, comparison cells, benchmark
+  numbers and adopter names come from the repo or the user. If a template row
+  cannot be filled truthfully, delete the row — never invent the fact.
+- **Tables for parallel facts** (features, commands, options, platforms,
+  comparisons); `<details>` for alternative paths and long-tail detail; a
+  Mermaid diagram for how it works. Prose is for the pitch and for
+  explanations of at most three sentences.
+- **Badges**: at most 5 trust signals (build, version, license, coverage).
+  Leave out any you cannot build truthfully.
   Use the GitHub Actions workflow badge pattern
   `https://github.com/<owner>/<repo>/actions/workflows/<workflow>.yml/badge.svg`
   and a static shields.io license badge. Skip decorative badges.
+- **Images**: only files that exist in the repo, linked by relative path, with
+  alt text that says what the image shows. No image yet → delete the line and
+  list the capture in your summary; never ship a broken image.
 - **Headings are navigation**: GitHub auto-generates the README outline from
-  headings, so keep them task-based ("Installation", "Usage", "API") — never
-  vague ("More info"). Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+  headings, so keep them task-based ("Install", "Usage", "API") — never
+  vague ("More info") — and free of emoji. Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
 - **Link out for depth**: full API reference, long guides, and process detail
   go to `docs/`, `examples/`, and community-health files (`CONTRIBUTING.md`,
   `SUPPORT.md`, `SECURITY.md`, `CHANGELOG.md`, `ROADMAP.md`, `LICENSE`). The
-  README sections for these are one-to-two-line stubs that link to the file.
-  GitHub truncates rendered READMEs beyond 500 KiB, and long single files scan
-  poorly well before that limit.
-- **Smallest success first**: every Usage/Quick-start section shows the
-  minimal command or code that produces a visible result, plus one line
-  stating the expected outcome.
+  footer is two short sections that link to them, not five stub headings.
+- **Smallest success first**: every quick start shows the minimal command or
+  code that produces a visible result, plus the real output.
+- **Command blocks paste cleanly**: no `$` prompts and no trailing `# comments`
+  on command lines — interactive zsh, the macOS default, passes a trailing
+  comment to the command as arguments. Explain above the block instead.
 - **Relative links**: use `../../discussions`, `../../issues`, `../../releases`
   so the README works in forks and clones without editing.
 - **Tone**: second person, active voice, no hype adjectives. Prove claims with
-  the demo, badges, and examples instead of asserting them.
+  the demo, numbers, and examples instead of asserting them.
 
 ## Template: library or package
 
 ````markdown
 # <project-name>
 
-<project-name> is a <category, e.g. "validation library"> for <audience> to <outcome> without <pain point>.
+**<hook: the outcome and the differentiator in one sentence, with a true number if you have one>**
 
-![CI](https://github.com/<owner>/<repo>/actions/workflows/<ci-workflow>.yml/badge.svg)
-![Version](https://img.shields.io/badge/version-<x.y.z>-blue)
-![License](https://img.shields.io/badge/license-<MIT>-green)
+[Quick start](#quick-start) · [Why](#why-project-name) · [Features](#features) · [API](#api) · [Docs](<docs-url>)
 
-<!-- Optional demo slot: add ONE screenshot or GIF only if the library has visual output. Otherwise the Quick start below is the demo. -->
+[![CI](https://github.com/<owner>/<repo>/actions/workflows/<ci-workflow>.yml/badge.svg)](../../actions/workflows/<ci-workflow>.yml)
+[![Version](https://img.shields.io/<registry>/v/<package>)](<registry-package-url>)
+[![License](https://img.shields.io/badge/license-<MIT>-green)](LICENSE)
 
-## Why <project-name>
+<project-name> is a <category, e.g. "validation library"> for <audience> who <situation or pain>. <what it does differently from the alternative they use today, in one sentence>.
 
-- <benefit one — outcome, not feature, e.g. "Zero-config setup for <use case>">
-- <benefit two>
-- <benefit three — ecosystem fit, e.g. "Works with <framework/stack>">
+## Quick start
 
-## Installation
+Requires <runtime + version>.
 
 ```bash
 <package-manager install command, e.g. pip install <package>>
 ```
 
-Other install methods: [docs/install.md](docs/install.md)
-
-## Quick start
-
 ```<language>
 <smallest useful example — must run as-is after the install above>
 ```
 
-Expected result: <one line describing what the user sees>.
+```text
+<the real output, pasted from a run>
+```
 
-## API
+## Why <project-name>
 
-Core entry points:
+| | <project-name> | <alternative-one> | <alternative-two> |
+|---|---|---|---|
+| <criterion readers choose on> | <fact> | <fact> | <fact> |
+| <criterion> | <fact> | <fact> | <fact> |
+| <criterion where an alternative wins> | <fact> | <fact> | <fact> |
 
-- `<primaryFunction(...)>` — <one-line purpose>
-- `<secondaryFunction(...)>` — <one-line purpose>
-- `<configObject>` — <one-line purpose>
+Choose <alternative-one> instead when <the situation it handles better>.
 
-Full reference: [docs/api.md](docs/api.md)
+## Features
+
+| Feature | What you get |
+|---|---|
+| **<feature>** | <the benefit in one concrete sentence> · [docs](<link>) |
+| **<feature>** | <benefit> |
+| **<feature — ecosystem fit, e.g. "Works with <framework>">** | <benefit> |
 
 ## Examples
 
-- [Basic: <task>](examples/basic)
-- [Advanced: <task>](examples/advanced)
-- [Integration: <task>](examples/integration)
+```<language>
+<the most common real task>
+```
 
-## Documentation
+<details><summary><b><second task, e.g. "Streaming large inputs"></b></summary>
 
-- [Getting started](docs/getting-started.md)
-- [API reference](docs/api.md)
-- [FAQ](docs/faq.md)
+```<language>
+<example>
+```
+
+</details>
+
+More in [examples/](examples).
+
+## API
+
+| Entry point | Purpose |
+|---|---|
+| `<primaryFunction(...)>` | <one line> |
+| `<secondaryFunction(...)>` | <one line> |
+| `<configObject>` | <one line> |
+
+Full reference: [docs/api.md](docs/api.md)
+
+## Limitations
+
+- <what it deliberately does not do> — use <alternative> for that.
+- <what is not supported or not verified yet>.
 
 ## Contributing
 
-Contributions are welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+Issues and pull requests are welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md). Questions go to [Discussions](../../discussions).
 
-## Support
-
-Questions or ideas? Start a [Discussion](../../discussions) or see [SUPPORT.md](SUPPORT.md).
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) or [Releases](../../releases).
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for planned work.
+[Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
 
 ## License
 
-Distributed under the <MIT> License. See [LICENSE](LICENSE).
+<MIT> — see [LICENSE](LICENSE).
 ````
+
+No well-known alternative? Replace the comparison table with three bullets,
+each a concrete reason backed by a number, an example, or a link.
 
 ## Template: CLI tool
 
 ````markdown
 # <project-name>
 
-A command-line tool for <audience> to <task> from the terminal.
+**<hook: what it does from the terminal and why that is better, in one sentence>**
 
-![CI](https://github.com/<owner>/<repo>/actions/workflows/<ci-workflow>.yml/badge.svg)
-![Version](https://img.shields.io/badge/version-<x.y.z>-blue)
-![License](https://img.shields.io/badge/license-<MIT>-green)
+[Install](#install) · [Usage](#usage) · [Commands](#commands) · [Configuration](#configuration) · [Docs](<docs-url>)
 
-![Terminal demo](docs/assets/<cli-demo>.gif)
+[![CI](https://github.com/<owner>/<repo>/actions/workflows/<ci-workflow>.yml/badge.svg)](../../actions/workflows/<ci-workflow>.yml)
+[![Release](https://img.shields.io/github/v/release/<owner>/<repo>)](../../releases)
+[![License](https://img.shields.io/badge/license-<MIT>-green)](LICENSE)
 
-## Installation
+![<what the demo shows, e.g. "tool syncing two folders and printing a summary">](docs/demo/demo.gif)
+
+<sub>Illustrative session, compiled from <a href="docs/demo/demo.json">docs/demo/demo.json</a>.</sub>
+
+<project-name> is a command-line tool for <audience> who <situation or pain>. <the differentiator in one sentence>.
+
+## Install
 
 ```bash
 <recommended install command, e.g. brew install <tool>>
 ```
 
-Other options:
-
-- Prebuilt binaries: [Releases](../../releases)
-- From source: [docs/install.md](docs/install.md)
+| Platform | Command |
+|---|---|
+| macOS | `<brew install tool>` |
+| Linux | `<package-manager install tool>` |
+| Windows | `<winget install tool>` |
+| Any | Prebuilt binaries on [Releases](../../releases) · [build from source](docs/install.md) |
 
 ## Usage
 
@@ -157,17 +194,23 @@ Other options:
 <tool> <most-common-subcommand> <typical-args>
 ```
 
-Expected result: <one line describing the output>.
+```text
+<the real output, pasted from a run>
+```
 
-Run `<tool> --help` for all commands and flags.
-
-## Quick examples
+<what the next example does, in one line>:
 
 ```bash
-<tool> <example-1, e.g. init>
-<tool> <example-2, e.g. sync ./data --remote prod>
-<tool> <example-3, e.g. report --format json>
+<tool> <example-two>
 ```
+
+## Features
+
+| Feature | What you get |
+|---|---|
+| **<feature>** | <the benefit in one concrete sentence> |
+| **<feature>** | <benefit> |
+| **<feature>** | <benefit> |
 
 ## Commands
 
@@ -176,151 +219,258 @@ Run `<tool> --help` for all commands and flags.
 | `<init>` | <one-line purpose> |
 | `<sync>` | <one-line purpose> |
 | `<report>` | <one-line purpose> |
-| `<config>` | <one-line purpose> |
 
-Full command reference: [docs/commands.md](docs/commands.md)
+Run `<tool> --help` for every flag · full reference: [docs/commands.md](docs/commands.md)
 
 ## Configuration
 
-- Config file: `<~/.config/tool/config>`
-- Environment variables: `<TOOL_TOKEN>`, `<TOOL_ENV>`
+| Setting | Default | Effect |
+|---|---|---|
+| `<--flag>` / `<TOOL_ENV_VAR>` | `<value>` | <one line> |
+| `<--flag>` / `<TOOL_ENV_VAR>` | `<value>` | <one line> |
 
-Details: [docs/configuration.md](docs/configuration.md)
+Config file: `<~/.config/tool/config.toml>` · exit codes: `0` success, `1` <failure meaning>, `2` usage error · details: [docs/configuration.md](docs/configuration.md)
 
-## Exit codes
+## FAQ
 
-- `0` — success
-- `1` — <generic failure meaning>
-- `2` — <invalid arguments / usage error>
+<details><summary><b><the question everyone asks, e.g. "Does it work over SSH?"></b></summary>
 
-## Documentation
+<two-line answer with a link>
 
-- [Install guide](docs/install.md)
-- [Command reference](docs/commands.md)
-- [Examples](docs/examples.md)
+</details>
+
+## Limitations
+
+- <what it deliberately does not do> — use <alternative> for that.
+- <what is not supported or not verified yet>.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Issues and pull requests are welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md). Questions go to [Discussions](../../discussions).
 
-## Support
-
-Questions? Start a [Discussion](../../discussions) or see [SUPPORT.md](SUPPORT.md).
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) or [Releases](../../releases).
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for planned work.
+[Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
 
 ## License
 
-Distributed under the <MIT> License. See [LICENSE](LICENSE).
+<MIT> — see [LICENSE](LICENSE).
 ````
+
+Features that have their own screenshot or clip: put it under a `###` per
+feature instead of a table row, one visual each.
 
 ## Template: web app
 
 ````markdown
 # <project-name>
 
-<project-name> is a <category, e.g. "self-hosted dashboard"> for <audience> to <outcome>.
+**<hook: the outcome for the user and the differentiator, in one sentence>**
 
-![CI](https://github.com/<owner>/<repo>/actions/workflows/<ci-workflow>.yml/badge.svg)
-![License](https://img.shields.io/badge/license-<MIT>-green)
-![Version](https://img.shields.io/badge/version-<x.y.z>-blue)
+[Live demo](https://<demo.example.com>) · [Features](#features) · [Self-hosting](#self-hosting) · [Docs](https://<docs.example.com>)
 
-**Live demo:** [<app.example.com>](https://<app.example.com>) · **Docs:** [<docs.example.com>](https://<docs.example.com>)
+[![CI](https://github.com/<owner>/<repo>/actions/workflows/<ci-workflow>.yml/badge.svg)](../../actions/workflows/<ci-workflow>.yml)
+[![Release](https://img.shields.io/github/v/release/<owner>/<repo>)](../../releases)
+[![License](https://img.shields.io/badge/license-<MIT>-green)](LICENSE)
 
-![Screenshot of <main workflow>](docs/assets/<screenshot>.png)
+![<what the screenshot shows, e.g. "dashboard with three connected data sources">](docs/assets/<screenshot>.png)
+
+<project-name> is a <category, e.g. "self-hosted dashboard"> for <audience> who <situation or pain>. <positioning, e.g. "An open-source alternative to <product> that runs on your own server">.
 
 ## Features
 
-- <feature one — user benefit phrasing>
-- <feature two>
-- <feature three>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/<feature-one>.png" alt="<what it shows>"><br><b><feature one></b><br><the benefit in one sentence></td>
+    <td width="50%"><img src="docs/assets/<feature-two>.png" alt="<what it shows>"><br><b><feature two></b><br><the benefit in one sentence></td>
+  </tr>
+</table>
 
-## Tech stack
+| Also included | What you get |
+|---|---|
+| **<feature>** | <benefit> |
+| **<feature>** | <benefit> |
 
-- Frontend: <framework>
-- Backend: <framework / runtime>
-- Data: <database / storage>
-- Deployment: <platform / container>
+## Try it
 
-## Getting started
-
-### Prerequisites
-
-- <runtime + version>
-- <package manager>
-- <database or external service>
-
-### Installation
+The hosted demo at [<demo.example.com>](https://<demo.example.com>) needs no account. To run it locally in one command:
 
 ```bash
-git clone https://github.com/<owner>/<repo>.git
-cd <repo>
-<install command>
-```
-
-### Environment
-
-```bash
-cp .env.example .env
-```
-
-Set the required variables (full list in [docs/configuration.md](docs/configuration.md)):
-
-- `<APP_URL>`
-- `<DATABASE_URL>`
-- `<SECRET_KEY>`
-
-### Run locally
-
-```bash
-<dev command>
+docker run -p <port>:<port> <image>
 ```
 
 Open `http://localhost:<port>` — you should see <expected first screen>.
 
-## Usage
+## Self-hosting
 
-1. <step one, e.g. sign in or create an account>
-2. <step two, e.g. create your first resource>
-3. <step three, e.g. share or export the result>
+Requires <runtime + version> and <database or external service>.
 
-## API
+```bash
+git clone https://github.com/<owner>/<repo>.git
+cd <repo>
+cp .env.example .env
+<install command>
+<dev command>
+```
 
-- [API reference](docs/api.md)
-- [OpenAPI / interactive docs](https://<app.example.com>/docs)
+| Variable | Required | What it sets |
+|---|---|---|
+| `<APP_URL>` | yes | <one line> |
+| `<DATABASE_URL>` | yes | <one line> |
+| `<SECRET_KEY>` | yes | <one line> |
 
-## Deployment
+All options: [docs/configuration.md](docs/configuration.md) · deploying: [docs/deployment.md](docs/deployment.md)
 
-See [docs/deployment.md](docs/deployment.md) for <platform> instructions.
+## How it works
+
+```mermaid
+flowchart LR
+    U[Browser] --> W[<web app>] --> A[<API>] --> D[(<database>)]
+```
+
+<two or three sentences: what each part does and where the user's data lives>. Stack: <frontend> · <backend> · <data store>.
+
+## FAQ
+
+<details><summary><b><the question everyone asks, e.g. "Can I use my existing database?"></b></summary>
+
+<two-line answer with a link>
+
+</details>
+
+## Limitations
+
+- <what it deliberately does not do> — use <alternative> for that.
+- <what is not supported or not verified yet>.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Questions: [Discussions](../../discussions) · bugs: [Issues](../../issues) · vulnerabilities: [SECURITY.md](SECURITY.md)
 
-## Support
-
-- Questions: [Discussions](../../discussions) or [SUPPORT.md](SUPPORT.md)
-- Bugs: [Issues](../../issues)
-- Vulnerabilities: [SECURITY.md](SECURITY.md)
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) or [Releases](../../releases).
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) or the [project board](<project-board-url>).
+[Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 ## License
 
-Distributed under the <MIT> License. See [LICENSE](LICENSE).
+<MIT> — see [LICENSE](LICENSE).
 ````
+
+No hosted demo or image? Delete "Try it" and make the first block of
+"Self-hosting" the quick start.
+
+## Table and diagram blocks (copy-adapt)
+
+The devices that keep a README complete and compact. Each replaces a paragraph
+or a long list.
+
+### Feature table
+
+```markdown
+| Feature | What you get |
+|---|---|
+| **Typed results** | Every row comes back as a dataclass, so your editor completes field names · [docs](docs/typing.md) |
+| **Streaming** | Reads 10 GB files in constant memory |
+```
+
+One row per feature, benefit phrased as a fact, a link when depth exists.
+Three features or fewer: use bullets. More than ~8: group them under bold
+category rows or split by audience. An icon column (one emoji per row, one
+consistent set) is optional.
+
+### Comparison table
+
+```markdown
+| | thistool | alternative-a | alternative-b |
+|---|---|---|---|
+| Install size | 4 MB | 120 MB | 35 MB |
+| Works offline | yes | no | yes |
+| Plugin ecosystem | none yet | 300+ plugins | 40 plugins |
+
+Choose alternative-a instead when you depend on its plugins.
+```
+
+Only criteria a reader actually chooses on; every cell a checkable fact; at
+least one row or line where an alternative wins. At most ~5 rows × 4 columns —
+a full matrix goes to `docs/comparison.md`.
+
+### Fit check (who it is for, and who it is not)
+
+```markdown
+| Use it when | Look elsewhere when |
+|---|---|
+| You sync dotfiles across 2–10 personal machines | You manage a fleet — use a configuration-management tool |
+| You want plain files in a Git repo | You need secrets management built in |
+```
+
+### Install or download by platform
+
+```markdown
+| Platform | Command |
+|---|---|
+| macOS | `brew install thistool` |
+| Debian / Ubuntu | `sudo apt install thistool` |
+| Windows | `winget install thistool` |
+```
+
+A table cell cannot contain an unescaped `|` — write `\|`, even inside
+backticks. A path that needs several steps goes in a `<details>` block instead
+(see below), with one path flagged "(Recommended)".
+
+### Screenshot grid
+
+```html
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/editor.png" alt="Editor with live preview"><br><b>Live preview</b><br>See the rendered page while you type.</td>
+    <td width="50%"><img src="docs/assets/search.png" alt="Search results across three notebooks"><br><b>Search everything</b><br>One box searches every notebook.</td>
+  </tr>
+</table>
+```
+
+Two or three per row, one idea per image, a caption under each. Markdown does
+not render inside the cells — use `<b>` and `<br>`.
+
+### How it works (Mermaid)
+
+````markdown
+```mermaid
+flowchart LR
+    A[Your repo] --> B[Scanner] --> C{Drift?}
+    C -- yes --> D[Fail CI with a diff]
+    C -- no --> E[Pass]
+```
+````
+
+At most 12 nodes; quote labels that contain `( ) | :`. Follow it with two or
+three sentences, not a wall. It renders on github.com only — other renderers
+show the source.
+
+### Mocked terminal demo and compiled illustration (one theme)
+
+````markdown
+<p align="center">
+  <img src="docs/assets/<how-it-works>.png" alt="<the takeaway, then what the diagram shows>" width="100%">
+</p>
+
+![<what the session shows, e.g. "agent loading the skill and rendering a clip">](docs/demo/demo.gif)
+
+<sub>Illustrative session, compiled from <a href="docs/demo/demo.json">docs/demo/demo.json</a> — nothing was executed.</sub>
+````
+
+Both are rendered in the same theme (`studio` by default; the palette and the
+render command are in the playbook's "Make the visuals"). Only one of them
+moves. Keep the source (`.spec.json`, `.json`) beside the asset so it can be
+regenerated; a mocked session always says it is illustrative.
+
+### FAQ entry
+
+```html
+<details><summary><b>Does it work on Windows?</b></summary>
+
+Yes, on Windows 10 and later through `winget`. WSL is not required — see [docs/windows.md](docs/windows.md).
+
+</details>
+```
+
+At most five. Do not put GitHub alerts (`> [!NOTE]`) inside `<details>`, lists
+or tables: alerts cannot be nested and fall back to a plain blockquote.
 
 ## Hero and polish blocks (copy-adapt)
 
@@ -476,10 +626,11 @@ must point at a section or site that exists.
 Verify before committing:
 
 - [ ] No `<angle-bracket>` placeholders remain (`grep -n '<[a-z]' README.md` and inspect hits)
-- [ ] H1 matches the repository name; one-line value prop states audience + outcome
-- [ ] 3–5 badges, all rendering (CI workflow file name in the badge URL exists)
-- [ ] Demo slot filled per type: code example (library), terminal GIF (CLI), live link + screenshot (web app)
-- [ ] Install commands verified on a clean environment; usage example produces the stated result
-- [ ] Every linked file exists (`CONTRIBUTING.md`, `SUPPORT.md`, `CHANGELOG.md`, `LICENSE`, `docs/`, `examples/`) or the stub section is removed
-- [ ] Stub sections stayed stubs — no process prose inlined into Contributing/Support/Changelog/Roadmap
+- [ ] H1 matches the repository name; the hook states outcome + differentiator; the pitch says who it is for
+- [ ] At most 5 badges, all rendering (CI workflow file name in the badge URL exists)
+- [ ] Hero visual filled per type: code with real output (library), terminal GIF (CLI), screenshot + live link (web app) — or the line deleted and the capture listed in the summary
+- [ ] Every image file exists, has alt text, and no image is hotlinked
+- [ ] Install commands verified on a clean environment; the shown output is pasted from a real run
+- [ ] Every comparison cell, number and adopter name has a source; rows that could not be filled were deleted
+- [ ] Every linked file exists (`CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `docs/`, `examples/`) or the link is removed
 - [ ] Sections that do not apply were deleted, not left empty

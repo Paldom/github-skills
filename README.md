@@ -59,7 +59,7 @@ gates; all changes stay uncommitted for your review.
 
 | Skill | Description |
 | --- | --- |
-| [readme-author](skills/readme-author/) | Writes or restructures a professional project README — front-loaded value prop, minimal badges, copy-pasteable quick start, per-type templates (library/CLI/web app). |
+| [readme-author](skills/readme-author/) | Writes, restructures, or syncs a project README that sells the project — pitch brief and hook, visual proof, first command early, full coverage in compact tables and collapsibles, per-type templates (library/CLI/web app). |
 | [docs-author](skills/docs-author/) | Plans, writes, or restructures documentation content — Diátaxis-shaped structure (tutorials, how-to guides, reference, explanation), runnable verified examples, README-to-docs graduation, drift prevention. |
 | [docs-site](skills/docs-site/) | Stands up or fixes a GitHub Pages docs site — generator choice by ecosystem, the official Actions deploy workflow, base-path/.nojekyll/custom-domain pitfalls, docs CI, versioning. |
 | [repo-discoverability](skills/repo-discoverability/) | Optimizes how the repo gets found — description, topics, social preview, name/H1 alignment, GitHub + web search levers. |

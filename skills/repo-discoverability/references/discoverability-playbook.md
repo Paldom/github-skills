@@ -118,6 +118,11 @@ becomes a branded card.
 
 - Make a **simple branded image**: project name + one-line value promise, or a
   clean product screenshot. No dense text.
+- **Reuse the README's hero.** If the README has a compiled illustration with
+  its `*.spec.json` beside it (`readme-author` makes one with
+  `illustration-draw`), compile that spec again at 1280×640 in the same theme
+  instead of designing a second image — one look across the README, the share
+  card and launch posts.
 - GitHub's documented specs: at least 640×320 px, **1280×640 px for best
   display**, PNG/JPG/GIF under 1 MB.
 - Upload location: **Settings → General → Social preview** (web UI only — there
